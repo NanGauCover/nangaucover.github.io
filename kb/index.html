@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>课表计时器 · 下载</title>
+<meta name="description" content="课表计时器 v2.0.6 · Windows 10 1703+ 单文件下载 · 美术资源人工设计 · 高考倒计时 / 多套课表 / 联网课表 / 数显全屏">
+<meta name="theme-color" content="#151515">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<style>
+@font-face{
+  font-family:"Manrope";
+  src:url("assets/manrope-bold.otf") format("opentype");
+  font-weight:700;
+  font-display:swap;
+}
+:root{
+  --bg:#151515;
+  --panel:#1a1a1a;
+  --line:#2b2b2b;
+  --blue:#005dfc;
+  --blue-hi:#2a78ff;
+  --muted:#8d8d8d;
+  --dim:#6f6f6f;
+  --num:"Manrope","Bahnschrift","Segoe UI",sans-serif;
+  --sans:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;background:var(--bg);color:#f4f4f4;
+  font-family:var(--sans);display:flex;align-items:flex-start;justify-content:center;
+  -webkit-font-smoothing:antialiased;
+}
+main{width:min(1080px,92vw);padding:40px 0 36px}
+.top{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;
+}
+.brand{
+  display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;letter-spacing:.01em;
+}
+.brand img{width:40px;height:40px;display:block}
+.brand em{
+  font-style:normal;font-family:var(--num);font-weight:700;font-size:12px;color:#8d8d8d;
+  border:1px solid var(--line);padding:2px 7px;letter-spacing:.03em;
+}
+.meta{font-size:13px;color:var(--muted);text-align:right;line-height:1.7}
+.shot{
+  display:block;width:100%;height:auto;border:1px solid var(--line);
+  box-shadow:0 32px 90px rgba(0,0,0,.55);
+}
+.cta{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.dl{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-width:min(420px,100%);padding:20px 36px;
+  background:var(--blue);color:#fff;font-size:19px;font-weight:800;letter-spacing:.02em;
+  text-decoration:none;box-shadow:0 16px 40px rgba(0,93,252,.30);
+  transition:background .15s,transform .15s;
+}
+.dl:hover{background:var(--blue-hi);transform:translateY(-1px)}
+.dl small{font-family:var(--num);font-weight:700;font-size:13px;opacity:.82;letter-spacing:.03em}
+.fine{font-size:12.5px;color:var(--dim);letter-spacing:.02em}
+
+.stats{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);margin-top:30px;
+}
+.stats div{background:var(--panel);padding:16px 10px 14px;text-align:center}
+.stats b{
+  display:block;font-family:var(--num);font-weight:700;font-size:26px;line-height:1.05;
+  color:#fff;letter-spacing:.01em;
+}
+.stats span{display:block;margin-top:6px;font-size:12px;color:var(--muted);letter-spacing:.02em}
+
+.sec{display:flex;align-items:center;gap:12px;margin:38px 0 14px}
+.sec span{font-size:13px;font-weight:700;color:#9a9a9a;letter-spacing:.14em}
+.sec i{flex:1;height:1px;background:var(--line)}
+
+.art,.showcase{display:grid;gap:28px;align-items:center}
+.art{grid-template-columns:1.08fr 1fr}
+.showcase{grid-template-columns:minmax(0,400px) 1fr}
+.art figure,.showcase figure{margin:0}
+.art img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
+.art figcaption{margin-top:8px;font-size:12px;color:var(--dim);text-align:center;letter-spacing:.02em}
+.showcase img{display:block;width:100%;height:auto;border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.art h2,.showcase h2{margin:0 0 10px;font-size:21px;font-weight:800;letter-spacing:.01em}
+.art h2 em{font-style:normal;color:var(--blue-hi)}
+.art p{margin:0 0 12px;font-size:13.5px;line-height:1.75;color:#b0b0b0}
+ul.ticks{list-style:none;margin:0;padding:0}
+ul.ticks li{position:relative;padding-left:16px;font-size:13px;line-height:1.8;color:#b0b0b0}
+ul.ticks li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;background:var(--blue-hi);border-radius:1px}
+ul.ticks li b{color:#f4f4f4;font-weight:700}
+
+.features{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  border:1px solid var(--line);background:var(--line);gap:1px;
+}
+.f{display:flex;gap:14px;background:var(--panel);padding:16px 18px 15px}
+.f .ic{flex:none;color:var(--blue-hi);margin-top:1px}
+.f h3{margin:0;font-size:15px;font-weight:800;letter-spacing:.01em}
+.f p{margin:4px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{
+  font-size:14px;font-weight:800;color:#e9e9e9;background:var(--panel);
+  border:1px solid var(--line);padding:9px 15px;letter-spacing:.05em;
+}
+.cap{margin:10px 0 0;font-size:12px;color:var(--dim);letter-spacing:.02em}
+
+.beta{
+  margin-top:32px;text-align:center;font-size:12.5px;color:var(--dim);letter-spacing:.06em;
+}
+a:focus-visible{outline:2px solid var(--blue-hi);outline-offset:3px}
+@media (max-width:760px){
+  main{padding:24px 0 26px}
+  .top{flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:18px}
+  .meta{font-size:12px;text-align:left}
+  .brand{font-size:16px;gap:9px}
+  .brand img{width:34px;height:34px}
+  .dl{padding:17px 22px;font-size:16px;min-width:0;width:100%}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .art,.showcase{grid-template-columns:1fr}
+  .features{grid-template-columns:1fr}
+  .showcase img{max-width:400px;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){.dl{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand">
+      <img src="assets/logo.png" alt="">
+      <span>课表计时器</span>
+      <em>v2.0.6</em>
+    </div>
+    <div class="meta">Windows 10 1703+ · 单文件 · 免安装</div>
+  </div>
+
+  <picture>
+    <source srcset="assets/hero-card.webp" type="image/webp">
+    <img class="shot" src="assets/hero-card.jpg" width="1440" height="878" fetchpriority="high"
+         alt="课表计时器界面：高考倒计时 203 天，数学，剩余 17:30，下课 07:30">
+  </picture>
+
+  <div class="cta">
+    <a class="dl" href="https://github.com/NanGauCover/nangaucover.github.io/releases/download/%E6%B5%8B%E8%AF%95/ClassTimer-2.0.6.exe" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+      <span>下载</span>
+      <small>v2.0.6 · 51.1 MB</small>
+    </a>
+    <div class="fine">点击直接下载 · 文件托管于 GitHub Releases · 单文件 exe</div>
+  </div>
+
+  <div class="stats">
+    <div><b>11</b><span>个科目</span></div>
+    <div><b>4</b><span>个设置分区</span></div>
+    <div><b>1/8</b><span>全屏卡片面积</span></div>
+    <div><b>65</b><span>层 Photoshop 原稿</span></div>
+  </div>
+
+  <div class="sec"><span>美术资源 · 人工设计</span><i></i></div>
+  <div class="art">
+    <figure>
+      <picture>
+        <source srcset="assets/design.webp" type="image/webp">
+        <img src="assets/design.jpg" width="1200" height="742" loading="lazy"
+             alt="Photoshop 分层原稿：高考倒计时横幅与主卡片">
+      </picture>
+      <figcaption>Photoshop 分层原稿（局部）· 3840×2636 · 65 层</figcaption>
+    </figure>
+    <div>
+      <h2>美术资源，<em>人工设计</em></h2>
+      <p>整套界面是一张人工设计的 Photoshop 分层稿：卡片、按钮、条形码、噪点底纹、边框逐层绘制，再逐层切开做成程序素材。</p>
+      <ul class="ticks">
+        <li><b>65 层 Photoshop 原稿</b>：3840×2636，全部人工设计、逐层导出。</li>
+        <li><b>素材全部内嵌</b>：单文件 exe，无外链图片、无在线素材依赖。</li>
+        <li><b>自绘字体效果</b>：科目大字、纯红七段数显由程序按原稿气质实时绘制。</li>
+        <li><b>比例还原</b>：关闭横幅后卡片仍按原稿 2060:1050 等比呈现。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec"><span>软件特色</span><i></i></div>
+  <div class="features">
+    <div class="f">
+      <svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <div><h3>高考倒计时横幅</h3><p>6 种考试名称、日期自设；天数不补零，考试当天为 0；横幅可关。</p></div>
+    </div>
+    <div class="f">
+      <svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>
+      <div><h3>多套课表</h3><p>本地多文件；按星期 / 时段 / 日期 / 排除日自动切换。</p></div>
+    </div>
+    <div class="f">
+      <svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4 3 7 7 10 4-3 7-6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+      <div><h3>冲突保护</h3><p>同一时刻命中多套 → 报错提示，保持上一份配置。</p></div>
+    </div>
+    <div class="f">
+      <svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6 9.5 4.5 4.5 0 0 0 7 18Z"/><path d="M12 11v6m0 0-2-2m2 2 2-2"/></svg>
+      <div><h3>联网课表</h3><p>JSON 直链、files 清单、GitHub 仓库地址；自动缓存，保留在线原名。</p></div>
+    </div>
+    <div class="f">
+      <svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.2"/></svg>
+      <div><h3>11 个科目</h3><p>语文 / 数学 / 英语 / 物理 / 化学 / 生物 / 历史 / 政治 / 地理 / 自主 / 政地。</p></div>
+    </div>
+    <div class="f">
+      <svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+      <div><h3>课程与时段</h3><p>课程、下课、夜宵任意增删改；服务窗口内自动判定。</p></div>
+    </div>
+    <div class="f">
+      <svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div><h3>时间格式</h3><p>倒计时不足 1 小时 MM:SS，否则 HH:MM:SS；条数字右对齐。</p></div>
+    </div>
+    <div class="f">
+      <svg class="ic" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><g fill="currentColor"><rect x="8.6" y="3.2" width="6.8" height="2.2" rx="1"/><rect x="8.6" y="10.9" width="6.8" height="2.2" rx="1"/><rect x="8.6" y="18.6" width="6.8" height="2.2" rx="1"/><rect x="6.6" y="4.6" width="2.2" height="7.0" rx="1"/><rect x="15.2" y="4.6" width="2.2" height="7.0" rx="1"/><rect x="6.6" y="12.4" width="2.2" height="7.0" rx="1"/><rect x="15.2" y="12.4" width="2.2" height="7.0" rx="1"/></g></svg>
+      <div><h3>纯红七段数显</h3><p>斜体 LED 自绘；字宽、笔画、倾斜按参考图逐项校准。</p></div>
+    </div>
+    <div class="f">
+      <svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>
+      <div><h3>全屏 1/8</h3><p>卡片面积 = 屏幕 1/8，居中；滚轮 0.25–2.5× 缩放，Esc / F11 / 双击切换。</p></div>
+    </div>
+    <div class="f">
+      <svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l-1 6 3 2v2H7v-2l3-2-1-6Z"/><path d="M12 13v8"/></svg>
+      <div><h3>始终置顶</h3><p>Topmost 每秒重申，不抢焦点；无边框拖动、等比缩放。</p></div>
+    </div>
+    <div class="f">
+      <svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+      <div><h3>单文件免安装</h3><p>Windows 10 1703+；切图 / 字体 / 图标全部内嵌，约 51 MB。</p></div>
+    </div>
+    <div class="f">
+      <svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+      <div><h3>即装即用</h3><p>首次生成 周一至周五 / 周末 两套课表；旧 1-5.json 自动迁移。</p></div>
+    </div>
+  </div>
+
+  <div class="sec"><span>设置窗口</span><i></i></div>
+  <div class="showcase">
+    <figure>
+      <picture>
+        <source srcset="assets/settings.webp" type="image/webp">
+        <img src="assets/settings.jpg" width="720" height="795" loading="lazy"
+             alt="设置窗口：本地设置模式、联网设置模式、高考倒计时、关于 四个标签">
+      </picture>
+    </figure>
+    <div>
+      <h2>一个窗口，全部可改</h2>
+      <ul class="ticks">
+        <li><b>本地设置</b>：配置列表；课程时段、特殊时段、生效时间增删改。</li>
+        <li><b>联网设置</b>：填地址读取；缓存列表点选即用。</li>
+        <li><b>高考倒计时</b>：考试名称、考试日期、横幅开关。</li>
+        <li><b>关于</b>：版本、制作工具、开发消耗、ngcv.work/kb 二维码。</li>
+        <li><b>保存前校验</b>：时间格式 / 时段重叠 / 科目合法性；不合法不落盘。</li>
+        <li>底部三键：取消修改 / 保存修改 / 保存并退出。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec"><span>科目</span><i></i></div>
+  <div class="chips">
+    <span>语文</span><span>数学</span><span>英语</span><span>物理</span><span>化学</span><span>生物</span>
+    <span>历史</span><span>政治</span><span>地理</span><span>自主</span><span>政地</span>
+  </div>
+  <p class="cap">11 个科目 · 蓝块大字两字竖排 · 横向曝光拖影 + 细颗粒；21:05–21:50 固定为「政地」。</p>
+
+  <div class="beta">测试版 · 仍在持续优化中</div>
+</main>
+</body>
+</html>
